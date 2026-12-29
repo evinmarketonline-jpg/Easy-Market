@@ -1,0 +1,34 @@
+{
+  "appId": "com.felixlucena.easymarketpos",
+  "productName": "Easy Market POS",
+  "copyright": "Creado por Felix Lucena (+58 414-4803062)",
+  "directories": {
+    "output": "release-win10-11"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "public/GUIA_INSTALADOR_WINDOWS.txt",
+    "package.json"
+  ],
+  "extraMetadata": {
+    "main": "electron/main.cjs"
+  },
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64", "ia32"]
+      }
+    ],
+    "artifactName": "Easy-Market-POS-Win10-11-Setup-${arch}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Easy Market POS",
+    "deleteAppDataOnUninstall": false
+  }
+}

@@ -1,0 +1,146 @@
+======================================================================
+  EASY MARKET POS - GUIA PASO A PASO PARA INSTALADOR EN WINDOWS
+  Compatible con Windows 7, Windows 8/8.1, Windows 10 y Windows 11
+  Creador: Felix Lucena | Contacto: +58 414-4803062
+======================================================================
+
+NOTA IMPORTANTE:
+Desde el entorno web no es posible compilar directamente el archivo .exe
+de Windows, pero todo el proyecto ya incluye la configuracion completa
+(Electron + NSIS + scripts .bat + guardado local en disco + cierre diario
+automatico + modo PC de bajos recursos) para generar tu instalador .exe
+en pocos minutos desde cualquier PC con Windows.
+
+----------------------------------------------------------------------
+REQUISITOS PREVIOS (PARA GENERAR EL INSTALADOR .EXE)
+----------------------------------------------------------------------
+1. Descargar e instalar Node.js en una PC con Windows:
+   - Para Windows 10 y 11: Node.js LTS (https://nodejs.org)
+   - Para Windows 7 y 8/8.1: Node.js 16.20.2 o 18.x (ultima rama con
+     soporte estable para Windows 7/8).
+2. Descomprimir o descargar toda la carpeta del proyecto Easy Market POS
+   en tu PC (ejemplo: C:\EasyMarketPOS).
+
+----------------------------------------------------------------------
+OPCION 1: GENERAR INSTALADOR .EXE PARA WINDOWS 10 Y WINDOWS 11
+----------------------------------------------------------------------
+Forma facil (automatica):
+  1. Entra a la carpeta "windows" dentro del proyecto.
+  2. Haz doble clic en:
+     INSTALAR_Y_GENERAR_EXE_WIN10_11.bat
+  3. Espera unos minutos mientras instala Electron y compila el sistema.
+  4. Al finalizar, el instalador quedara en:
+     release-win10-11\Easy-Market-POS-Win10-11-Setup-x64.exe
+     (y version de 32 bits ia32.exe si tu PC lo necesita).
+
+Forma manual (desde CMD o PowerShell en la carpeta del proyecto):
+  1. npm install
+  2. npm run build
+  3. npm install --no-save electron electron-builder
+  4. npx electron-builder --win --config electron-builder.win10-11.json
+
+----------------------------------------------------------------------
+OPCION 2: GENERAR INSTALADOR .EXE PARA WINDOWS 7, 8 Y 8.1
+----------------------------------------------------------------------
+IMPORTANTE: Electron 22.3.27 es la ultima version oficial compatible
+con Windows 7, Windows 8 y Windows 8.1 (32 y 64 bits).
+
+Forma facil (automatica):
+  1. Entra a la carpeta "windows" dentro del proyecto.
+  2. Haz doble clic en:
+     INSTALAR_Y_GENERAR_EXE_WIN7_8.bat
+  3. Al finalizar, el instalador quedara en:
+     release-win7-8\Easy-Market-POS-Win7-8-Setup-x64.exe
+     release-win7-8\Easy-Market-POS-Win7-8-Setup-ia32.exe
+
+Forma manual (desde CMD en la carpeta del proyecto):
+  1. npm install
+  2. npm run build
+  3. npm install --no-save electron@22.3.27 electron-builder@24.13.3
+  4. npx electron-builder --win --config electron-builder.win7-8.json
+
+----------------------------------------------------------------------
+OPCION 3: INSTALACION RAPIDA SIN COMPILAR .EXE (PC DE MUY BAJOS RECURSOS)
+----------------------------------------------------------------------
+Si la PC tiene muy poca RAM (2 GB) o no deseas compilar el instalador:
+  1. Ejecuta "windows\INICIAR_EASY_MARKET_LOCAL.bat"
+     (o abre la app en Chrome/Edge/Brave).
+  2. Pulsa el boton "Instalar app" dentro de la aplicacion (o menu del
+     navegador -> Instalar Easy Market POS / Crear acceso directo).
+  3. Quedara un icono en el escritorio que abre el sistema en ventana
+     propia y funciona 100% sin internet (PWA).
+
+----------------------------------------------------------------------
+DONDE SE GUARDAN LOS DATOS, CONFIGURACIONES Y CIERRES DIARIOS
+----------------------------------------------------------------------
+En la version de escritorio (.exe):
+  - Archivo principal de datos (productos, ventas, usuarios, tasa del
+    dia, logo, configuracion del ticket y cierres):
+    %APPDATA%\Easy Market POS\easy-market-pos-data.json
+  - Respaldos diarios automaticos:
+    %APPDATA%\Easy Market POS\backups\respaldo-AAAA-MM-DD.json
+
+Ademas, todos los datos se respaldan simultaneamente en localStorage.
+Al desinstalar o actualizar el programa NO se borran tus datos
+(deleteAppDataOnUninstall: false).
+
+----------------------------------------------------------------------
+CIERRE DIARIO AUTOMATICO DE TRANSACCIONES
+----------------------------------------------------------------------
+1. Por defecto viene activado "Cierre diario automatico" en:
+   Ajustes -> Datos y tasa.
+2. Cada vez que se inicia el sistema en un nuevo dia, si quedaron
+   transacciones del dia anterior sin cerrar, el sistema genera
+   automaticamente el registro de Cierre Diario desglosado por metodo
+   de pago (Efectivo, Tarjeta, Transferencia / Pago Movil), ganancia
+   estimada y tasa de cambio.
+3. Tambien puedes hacer un corte manual en cualquier momento desde:
+   Ventas -> Corte / Cierre.
+4. Desde Ventas -> Excel puedes descargar el resumen financiero Diario,
+   Semanal o Mensual en formato .xlsx.
+
+----------------------------------------------------------------------
+OPTIMIZACION PARA PC DE BAJOS RECURSOS
+----------------------------------------------------------------------
+1. Dentro de la app, ve a: Ajustes -> Datos y tasa.
+2. Activa la opcion "Modo PC de bajos recursos (Lite)".
+   Esto desactiva animaciones, desenfoques (blur) y sombras pesadas
+   para mejorar la velocidad en equipos antiguos con Windows 7/8 o 2 GB
+   de RAM.
+3. La version de escritorio ya incluye limite de memoria optimizado
+   (--max-old-space-size=512) y bloqueo de instancia unica para evitar
+   abrir dos ventanas por error.
+
+----------------------------------------------------------------------
+CREDENCIALES INICIALES
+----------------------------------------------------------------------
+- Usuario Administrador: Admin
+- Clave Administrador:   1974
+- Usuarios estandar:     12 cupos disponibles (cada usuario elige su
+                         propio nombre y clave al ingresar por primera
+                         vez). Los usuarios estandar tienen restringido
+                         Datos de la empresa, logo y reinicio de BD.
+
+----------------------------------------------------------------------
+SOLUCION DE PROBLEMAS COMUNES
+----------------------------------------------------------------------
+1. "Windows protegio su PC" (SmartScreen):
+   Haz clic en "Mas informacion" -> "Ejecutar de todas formas".
+   (Ocurre cuando el instalador no tiene firma comercial pagada).
+
+2. La pistola lectora de codigo de barras no lee:
+   Verifica que este en modo teclado (HID) con sufijo Enter activado.
+   Puedes probarla en Ajustes -> Escaner -> Probador de pistola lectora.
+
+3. Impresora termica 58mm / 80mm:
+   - Por sistema: Ajustes -> Impresora -> Impresion del sistema.
+   - Directo USB ESC/POS: Selecciona USB directo (Web Serial).
+   - Bluetooth ESC/POS: Selecciona Bluetooth portatil (Web Bluetooth).
+
+4. Hacer respaldo o mover datos a otra PC:
+   Ve a Ajustes -> Respaldo -> Exportar respaldo (.json).
+   En la nueva PC inicia como Admin -> Ajustes -> Respaldo -> Importar.
+
+======================================================================
+  Soporte y personalizacion: Felix Lucena | +58 414-4803062
+======================================================================

@@ -1,0 +1,6 @@
+{
+  "name": "Easy Market POS",
+  "description": "Sistema de Punto de Venta (POS) rápido, moderno y PWA con doble moneda, escáner de código de barras, inventario y tickets térmicos configurables.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
