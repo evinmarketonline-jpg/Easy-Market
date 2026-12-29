@@ -12,7 +12,8 @@ echo.
 where node >nul 2>nul
 if %errorlevel% neq 0 (
   echo [ERROR] Node.js no esta instalado.
-  echo Para Windows 7/8 instala Node.js 16.20.2 y vuelve a intentar.
+  echo Compila este instalador en una PC con Windows 10/11 y Node.js 20/22 LTS (https://nodejs.org),
+  echo luego copia el .exe generado a la PC con Windows 7/8.
   pause
   exit /b 1
 )
