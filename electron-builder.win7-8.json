@@ -2,6 +2,7 @@
   "appId": "com.felixlucena.easymarketpos.legacy",
   "productName": "Easy Market POS",
   "copyright": "Creado por Felix Lucena (+58 414-4803062)",
+  "npmRebuild": false,
   "directories": {
     "output": "release-win7-8"
   },
@@ -9,9 +10,14 @@
     "dist/**/*",
     "electron/**/*",
     "public/GUIA_INSTALADOR_WINDOWS.txt",
-    "package.json"
+    "package.json",
+    "!node_modules/**/*"
   ],
   "extraMetadata": {
+    "name": "easy-market-pos",
+    "version": "1.0.0",
+    "description": "Easy Market POS - Punto de Venta Local (Windows 7/8/8.1)",
+    "author": "Felix Lucena (+58 414-4803062)",
     "main": "electron/main.cjs"
   },
   "win": {
